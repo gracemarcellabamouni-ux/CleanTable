@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block title %}StudentsForm{% endblock %}
+
+{% block content %}
+<div iv data-aos="fade-zoom-in"
+     data-aos-easing="ease-in-back"
+     data-aos-delay="300"
+     data-aos-offset="0" data-aos-duration="1100" class="card-content">
+    <div class="text">
+        <h3>
+            Enter building number {{building}} <br>student {{n_student}} informations
+        </h3>
+    </div>
+            <form action="{{ url_for('student_next') }}" method="post">
+                <input type="hidden" name="building" value="{{building }}">
+                <input type="hidden" name="stdent" value="{{ n_student }}">
+                <div class="user-input">
+                    <label for="last-name" 
+                style="color: var(--bold-text-color)" class="form-label">Last name
+                    <input type="text" id="last-name" name="last-name" pattern="[a-zA-Z\s-]+" minlength="2" required>
+                    </label>
+                </div>
+                <div class="user-input">
+                    <label for="first-name" style="color: var(--bold-text-color)" class="form-label">First name
+                    <input type="text" id="first-name" name="first-name" pattern="[a-zA-Z\s-]+" minlength="2" required>
+                    </label>
+                </div>
+                <div class="submit-btn">
+                    <button class="submit" type="submit">Submit</button>
+                </div>
+            </form>
+            
+
+</div>
+
+<style>
+    .card-content{
+        /* border: 2px solid black; */
+        text-align: center;
+        padding:1.2rem 4rem;
+        margin-top: 120px;
+        width: 30%;
+        margin-left: auto;
+        margin-right: auto;
+        background-color: var(--logo-color);
+        border-radius: 20px;
+        height: max-content;
+    }
+    h3{
+        color: var(--bold-text-color);
+    }
+    .input{
+        margin-top:20px;
+        width: 60%;
+        margin-right: auto;
+        margin-left: auto;
+    }
+    .submit{
+        background-color: black;
+        color: aliceblue;
+    }
+    form{
+        margin-top: 20px;
+        width: 80%;
+        margin-left: auto;
+        margin-right: auto;
+    }
+</style>
+{% endblock %}

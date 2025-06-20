@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block title %}After-login{% endblock %}
+
+{% block content %}
+<div data-aos="fade-zoom-in"
+     data-aos-easing="ease-in-back"
+     data-aos-delay="300"
+     data-aos-offset="0" data-aos-duration="1000" class="content">
+    <div class="schedule">
+        <a class="option-1" href="{{url_for('previous_choice')}}">
+            Display previous Schedule
+        </a>
+        <a class="option-2" href="{{url_for('choice')}}">
+            Build a new Schedule
+        </a>
+    </div>
+</div>
+<style>
+    .content{
+        text-align: center;
+        display: flex;
+        justify-content: center;
+        border: none;
+        background-color: #fafafa ;
+        width:35%;
+        min-width:fit-content;
+        margin-top: 130px;
+    }
+    .schedule{
+     margin-top: 20px;
+     margin-bottom: 20px;
+     display: flex;   
+     flex-direction: column;
+     gap:30px;
+    }
+    .option-1{
+        text-decoration: none;
+        font-weight: 500;
+        color: #fafafa;
+        background-color: var(--options-color);
+        padding: 0.7em 0.6em;
+        border-radius: 10px;
+        transition: transform 0.2s ease-in;
+    }
+    .option-2{
+        text-decoration: none;
+        font-weight: 500;
+        color: #fafafa;
+        background-color:var(--options-color);
+        padding: 0.7em 0.6em;
+        border-radius: 10px;
+        transition: transform 0.2s ease-in;
+    }
+    .option-1:active{
+        transform: scale(0.9);
+    }
+    .option-2:active{
+        transform: scale(0.9);
+    }
+</style>
+<script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+        AOS.init();
+    </script>
+{% endblock %}

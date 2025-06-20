@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{% endblock %} - CleanTab-Doorms Cleaning management app</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Meow+Script&family=Orbitron:wght@400..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css"/>
+
+</head>
+<body>
+    <header>
+        <h2 data-aos="fade-down" data-aos-duration="1000" class="logo-base">
+            CleanTab
+        </h2>
+        <div class="buttons">
+            <a href="{{url_for('logout')}}" class="logout-btn" data-aos="fade-down" data-aos-duration="1500">Logout</a>
+        </div>
+    </header>
+    {% block content %}
+    {% endblock %}
+    <footer>
+        <div style="margin-top:20px ;" class="copyright" >
+            <span>All rights reserved</span>
+            <span style="font-weight: 200;">Built by <i>Team01</i></span>
+        </div>
+    </footer>
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+        AOS.init();
+    </script>
+</body>
+</html>

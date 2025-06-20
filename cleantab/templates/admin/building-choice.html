@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Building choice{% endblock %}
+
+{% block content %}
+<div class="content-card">
+    <h2>Please enter the total number<br>of buildings</h2>
+    <form action="{{url_for('student')}}" method="post">
+        <div class="number-content">
+            <input type="number" name="building-choice" id="building-choice" required>
+        </div>
+        <div class="submit-btn">
+            <button  type="submit" class="submit" >Submit</button>
+        </div>
+    </form>
+</div>
+<style>
+    .content-card{
+        width:40% ;
+        height: 250px;
+        margin-top: 40px;
+        background-color: #fafafa;
+        border-radius: 10px;
+        font-weight: 600;
+        min-width: fit-content;
+        padding: 50px 30px;
+        text-align: center;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    h2{
+        font-weight: 700;
+        font-size: 20px;
+        color: var(--bold-text-color);
+    }
+    input{
+        width: 70%;
+        margin-top: 40px;
+        border: 2px solid var(--bold-text-color);
+        background-color: #fafafa;
+    }
+
+</style>
+{% endblock %}

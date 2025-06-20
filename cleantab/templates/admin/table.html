@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <title>Document</title>
+</head>
+<body class="tb">
+    <table class="tableau-style">
+        <caption>Schedule of The Week </caption>
+        <thead>
+            <tr>
+                <th>Monday</th>
+                <th>Tuesday</th>
+                <th>Wednesday</th>
+                <th>Thursday</th>
+                <th>Friday</th>
+                <th>Saturday</th>
+                <th>Sunday</th>
+
+            </tr>
+        </thead>
+
+<tbody>
+    {% for i in range(4) %}
+        <tr>
+            {% for day in range(7) %}
+                {% set n_group = days_idx.index(day) if day in days_idx else None %}
+                <td>
+                    {% if day in days_idx and groups[n_group]|length > i %}
+                        {{ groups[n_group][i].last_name }} {{ groups[n_group][i].first_name }}
+                    {% endif %}
+                </td>
+            {% endfor %}
+        </tr>
+    {% endfor %}
+</tbody>
+    </table>
+    
+</body>
+<footer>
+        <div data-aos="fade-zoom-in"
+        data-aos-easing="ease-in-back"
+        data-aos-delay="300"
+        data-aos-offset="0" data-aos-duration="1000"class="f2">
+        <div class="f3">
+            <a href="{{url_for('after')}}"> Create a new schedule</a>
+        </div>
+    </div>
+</footer>
+</html>

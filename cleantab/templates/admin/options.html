@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}Options{% endblock %}
+
+{% block content %}
+<div class="content">
+    <div class="schedule">
+        <a class="option-1" href="#">
+            Build a Schedule
+        </a>
+        <a class="option-2" href="#">
+            Next building students infos
+        </a>
+    </div>
+</div>
+<style>
+    .content{
+        text-align: center;
+        display: flex;
+        justify-content: center;
+        border: none;
+        background-color: #fafafa ;
+        width:40%;
+        min-width:fit-content;
+
+    }
+    .schedule{
+     margin-top: 20px;
+     margin-bottom: 20px;
+     display: flex;   
+     flex-direction: column;
+     gap:30px;
+    }
+    .option-1{
+        text-decoration: none;
+        font-weight: 500;
+        color: #fafafa;
+        background-color: var(--options-color);
+        padding: 0.7em 0.6em;
+        border-radius: 10px;
+        transition: transform 0.2s ease-in;
+    }
+    .option-2{
+        text-decoration: none;
+        font-weight: 500;
+        color: var(--bold-text-color);
+        background-color:#fafafa ;
+        border: 2px solid var(--options-color);
+        padding: 0.7em 0.6em;
+        border-radius: 10px;
+        transition: transform 0.2s ease-in;
+    }
+    .option-1:active{
+        transform: scale(0.9);
+    }
+    .option-2:active{
+        transform: scale(0.9);
+    }
+</style>
+{% endblock %}

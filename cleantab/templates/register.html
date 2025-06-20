@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Register{% endblock %} - CleanTab-Doorms Cleaning management app</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Meow+Script&family=Orbitron:wght@400..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css"/>
+</head>
+<body>
+    <header>
+        <h2 class="logo" data-aos="fade-down" data-aos-duration="1300">CleanTab</h2>
+        <div class="buttons">
+            <a href="{{url_for('login')}}" class="login-btn" data-aos="fade-down" data-aos-duration="1500">Login</a>
+            <a href="{{url_for('register')}}" class="register-btn" data-aos="fade-down" data-aos-duration="1700">Register</a>
+        </div>
+    </header>
+    <main>
+        <div data-aos="fade-zoom-in"
+     data-aos-easing="ease-in-back"
+     data-aos-delay="300"
+     data-aos-offset="0" data-aos-duration="1700" class="content">
+            <div class="right-side" data-aos="fade-zoom-in"
+     data-aos-easing="ease-in-back"
+     data-aos-delay="300"
+     data-aos-offset="0" data-aos-duration="1500">
+                <div class="text-content">
+                    <h2 class="welcome">WELCOME TO <br> CleanTab </h2>
+                    <p>
+                        Your interactive WebApp to  schedule<br> Dorms cleaning . Build for <span class="bold">Administrators</span>.
+                    </p>
+                </div>
+                <img class="illustration" src="{{ url_for('static', filename='illustration.png') }}" alt="illustration of 2 people cleaning">
+            </div>
+            <div class="left-side" data-aos="fade-zoom-in"
+     data-aos-easing="ease-in-back"
+     data-aos-delay="300"
+     data-aos-offset="0" data-aos-duration="2000">
+                <h3 class="form-title">Create <br>Account</h2>
+                <div class="form">
+                    <form action="" method="post" >
+                        <div class="user-input">
+                            <label for="email" class="form-label">Email Address 
+                            <input id="email" name="email" type="email" required >
+                        </label>
+                        </div>
+                        <div class="user-input">
+                            <label for="username" class="form-label">Username 
+                            <input id="username" pattern="[a-zA-Z0-9_]+" minlength="3" name="username" type="text" required >
+                        </label>
+                        </div>
+                        <div class="user-input">
+                            <label for="password" class="form-label">Password
+                            <input style="font-size: larger;" id="password" name="password"  type="password" required>
+                        </label>
+                        </div>
+                        <!-- <div class="user-input">
+                            <label for="confirm_password" class="form-label">Confirm Password
+                            <input id="confirm_password" name="confirm_password"  type="password" required>
+                        </label> -->
+                        <div class="submit-btn"> 
+                        <input type="submit" class="submit" value="Sign Up" name="Sign Up" id="Sign Up" >
+                        </div>
+                    </form>
+                    
+                    <p class="signin-case-text">
+                        Already have an account ?<a class="signin-case" href="{{url_for('login')}}"><span class="bold">Sign in</span></a>
+                    </p>
+                </div>
+                <footer class="footer-register">
+                    <p>
+                        Terms       Copyright      Policy
+                    </p>
+                </footer>
+            </div>
+        </div>
+    </main>
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+        AOS.init();
+    </script>
+</body>
+</html>
