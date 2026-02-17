@@ -60,3 +60,4 @@ instance/
 
 ## License
 This project is licensed under the MIT License.
+Projet CleanTable — mis à jour par gracemarcellabamouni-ux
